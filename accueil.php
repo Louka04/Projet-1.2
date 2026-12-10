@@ -51,7 +51,7 @@ if (isset($_GET["modifier"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TASK-HUB</title>
     <link rel="stylesheet" href="./css/accueil.css">
-    <link rel="icon" href="./img/Icon.png">
+    <link rel="icon" href="./img/Icon.webp">
 </head>
 
 <body>

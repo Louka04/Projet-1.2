@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./CSS/connect.css">
-    <link rel="icon" href="./img/Icon.png">
+    <link rel="icon" href="./img/Icon.webp">
     <title>TaskHub Connection</title>
 </head>
 
@@ -93,7 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <section class="cote_gauche">
         <div class="Titre">
-            <img src="./img/coche bleu.png" alt="Choche bleu">
+            <img src="./img/coche bleu.webp" alt="Choche bleu">
             <h1 class="taskhub">Task<span class="hub">Hub</span></h1>
             <p>Organisez vos tâches, simplifiez votre contidien !</p>
         </div>
@@ -101,26 +101,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <!-- LOGO -->
 
         <div class="logo">
-            <img id="logo" src="./img/Interface connection.png" alt="Logo présentation">
+            <img id="logo" src="./img/Interface connection.webp" alt="Logo présentation">
         </div>
 
         <!-- PRESENTATION -->
 
         <div class="Presentation">
             <div>
-                <img id="img1" src="./img/Choche bleu ronde.png" alt="Choche bleu ronde">
+                <img id="img1" src="./img/Choche bleu ronde.webp" alt="Choche bleu ronde">
                 <h4 id="txt1">Gérez</h4>
                 <p id="p1">vos tâches facilement</p>
             </div>
 
             <div>
-                <img id="img2" src="./img/Filtre.png" alt="Filtre">
+                <img id="img2" src="./img/Filtre.webp" alt="Filtre">
                 <h4 id="txt1">Organisez</h4>
                 <p id="p2">par catégories et priorités</p>
             </div>
 
             <div>
-                <img id="img3" src="./img/signal.png" alt="Signal">
+                <img id="img3" src="./img/signal.webp" alt="Signal">
                 <h4 id="txt1">Progressez</h4>
                 <p id="p3">jour après jour</p>
             </div>
@@ -151,12 +151,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <form action="" method="post" class="Formulaire">
                     <p>Adresse e-mail</p>
                     <div class="connect_container">
-                        <img src="./img/Mail.png" alt="logo mail">
+                        <img src="./img/Mail.webp" alt="logo mail">
                         <input type="email" name="mail" id="mail" placeholder="exmple@domaine.fr" value="<?= htmlspecialchars($mail) ?>">
                     </div>
                     <p>Mot de passe</p>
                     <div class="connect_container">
-                        <img src="./img/Cadenat.png" alt="logo mdp">
+                        <img src="./img/Cadenat.webp" alt="logo mdp">
                         <input type="password" name="password" id="mdp" placeholder="Mot de passe">
                     </div>
                     <div class="checkbox">

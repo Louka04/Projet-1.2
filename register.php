@@ -53,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./CSS/register.css">
-    <link rel="icon" href="./img/Icon.png">
+    <link rel="icon" href="./img/Icon.webp">
     <title>TaskHub - Page d'inscription</title>
 </head>
 
@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <main class="main_container">
         <div class="form_container">
             <div class="title_container">
-                <img src="./img/coche bleu.png" alt="coche bleu">
+                <img src="./img/coche bleu.webp" alt="coche bleu">
                 <h1 class="taskhub">Task<span class="hub">Hub</span></h1>
                 <p>Devenez productif !</p>
             </div>
@@ -76,21 +76,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="user_name_container">
                     <p>Entrez votre nom d'utilisateur :</p>
                     <div class="user_name">
-                        <img src="./img/user-regular.png" alt="user-regular">
+                        <img src="./img/user-regular.webp" alt="user-regular">
                         <input class="form_content" type="text" placeholder="Nom d'utilisateur" name="user_name" value="<?= htmlspecialchars($user_name) ?>">
                     </div>
                 </div>
                 <div class="mail_container">
                     <p>Entrez votre mail :</p>
                     <div class="mail">
-                        <img src="./img/Mail.png" alt="logo mail">
+                        <img src="./img/Mail.webp" alt="logo mail">
                         <input class="form_content" type="email" name="mail" id="mail" placeholder="exemple@domaine.fr" value="<?= htmlspecialchars($mail) ?>">
                     </div>
                 </div>
                 <div class="password_container">
                     <p>Entrez votre mot de passe :</p>
                     <div class="password">
-                        <img src="./img/Cadenat.png" alt="logo mdp">
+                        <img src="./img/Cadenat.webp" alt="logo mdp">
                         <input class="form_content" type="password" name="password" id="mdp" placeholder="Mot de passe">
                     </div>
                 </div>
