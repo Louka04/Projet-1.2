@@ -1,43 +1,59 @@
 <?php
+// Donne accès à $pdo (la connexion à la base de données)
 require_once "connexion.php";
 
-$erreurs = [];
-$user_name = "";
-$mail = "";
+// Valeurs par défaut (utilisées quand la page est juste affichée, sans envoi du formulaire)
+$erreurs = [];   // liste des messages d'erreur à afficher
+$user_name = ""; // pour réafficher ce qui a été tapé si erreur
+$mail = ""; //idem
 
 
+// Traitement seulement quand le formulaire a été envoyé
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // ?? "" = si le champ n'existe pas, on met une chaîne vide (évite un warning)
+    // trim enlève les espaces au début et à la fin (pas sur le mot de passe : les espaces comptent)
     $password = $_POST["password"] ?? "";
     $mail = trim($_POST["mail"] ?? "");
     $user_name = trim($_POST["user_name"] ?? "");
 
+    // mb_strlen compte les caractères
     if (mb_strlen($user_name) < 3 || mb_strlen($user_name) > 30) {
         $erreurs[] = "Le nom d'utilisateur doit contenir entre 3 et 30 caractères";
     }
+    // filter_var vérifie que le mail a un format valide (renvoie false sinon)
     if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
         $erreurs[] = "L'adresse e-mail n'est pas valide.";
     }
     if (mb_strlen($password) < 8) {
         $erreurs[] = "Votre mot de passe doit contenir au minimum 8 caractères";
     }
+    // On n'enregistre en BDD que s'il n'y a aucune erreur
     if (empty($erreurs)) {
+        // On ne stocke jamais le vrai mot de passe : password_hash le transforme en hash
+        // PASSWORD_DEFAULT = l'algorithme recommandé par PHP.
         $hash = password_hash($password, PASSWORD_DEFAULT);
+        // try/catch : si la requête plante, on attrape l'erreur au lieu d'avoir une page d'erreur
         try {
+            // prepare + :marqueurs = requête "à trous", les valeurs sont envoyées à part (protège des injections SQL)
             $requete = $pdo->prepare(
                 "INSERT INTO utilisateurs (user_name, mail, password)
                 VALUES (:user_name, :mail, :password)"
             );
+            // execute remplit les trous (les clés doivent avoir le même nom que les :marqueurs)
             $requete->execute([
                 "user_name" => $user_name,
                 "mail"      => $mail,
                 "password"  => $hash
             ]);
+            // Compte créé : on envoie vers la page de connexion
             header("Location: connect_screen.php");
-            exit;
+            exit; // arrête le script ici
         } catch (PDOException $e) {
+            // 1062 = code MySQL "doublon" : le nom ou le mail existe déjà (colonnes UNIQUE)
             if ($e->errorInfo[1] === 1062) {
                 $erreurs[] = "Le nom d'utilisateur ou l'adresse mail est déjà utilisé";
             } else {
+                // Autre erreur qu'on ne sait pas gérer : on la relance pour la voir
                 throw $e;
             }
         }
@@ -65,6 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <h1 class="taskhub">Task<span class="hub">Hub</span></h1>
                 <p>Devenez productif !</p>
             </div>
+            <!-- Affiche les erreurs s'il y en a. htmlspecialchars empêche d'injecter du JS dans la page -->
             <?php if (!empty($erreurs)) : ?>
                 <div class="erreur">
                     <?php foreach ($erreurs as $erreur) : ?>

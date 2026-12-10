@@ -1,34 +1,51 @@
 <?php
 
+// Démarre la session pour pouvoir utiliser $_SESSION
 session_start();
 
+// si l'utilisateur est déjà connecté (navigateur resté ouvert), pas besoin du formulaire
 if (isset($_SESSION["user_id"]) === true) {
-    header("Location: accueil.php");
+    header("Location: accueil.php"); // redirige vers l'accueil
     exit;
 }
 
+// Donne accès à $pdo (la connexion à la base de données)
 require_once "connexion.php";
 
+//"Se souvenir de moi"
+// Si le navigateur a gardé le cookie jeton_souvenir, on cherche l'utilisateur qui a ce jeton en BDD
 if (isset($_COOKIE["jeton_souvenir"])) {
+    // prepare + :jeton_souvenir = requête "à trous", la valeur est envoyée à part (protège des injections SQL)
     $requete = $pdo->prepare("SELECT * FROM utilisateurs WHERE jeton_souvenir = :jeton_souvenir");
+    // execute remplit le trou :jeton_souvenir avec la valeur du cookie
     $requete->execute(["jeton_souvenir" => $_COOKIE["jeton_souvenir"]]);
+    // fetch récupère la ligne trouvée sous forme de tableau
+    // ou false si aucun utilisateur n'a ce jeton
     $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
     if ($utilisateur !== false) {
+        // Change le numéro de session pour éviter qu'on réutilise un ancien numéro (sécurité)
         session_regenerate_id(true);
+        // On mémorise l'utilisateur connecté (les noms des clés sont choisis par nous)
         $_SESSION["user_id"] = $utilisateur["id"];
         $_SESSION["user_name"] = $utilisateur["user_name"];
         header("Location: accueil.php");
         exit;
     }
+    // Si le jeton est faux ou périmé, on ne fait rien : le formulaire s'affiche normalement
 }
 
+// Valeurs par défaut (utilisées quand la page est juste affichée, sans envoi du formulaire)
 $se_souvenir = false;
-$erreurs = [];
-$mail = "";
+$erreurs = []; // liste des messages d'erreur à afficher
+$mail = "";    // pour réafficher le mail tapé si erreur
 
+//traitement du formulaire, seulement quand il a été envoyé
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // ?? "" = si le champ n'existe pas, on met une chaîne vide (évite un warning)
+    // trim enlève les espaces au début et à la fin
     $mail = trim($_POST["mail"] ?? "");
     $password = $_POST["password"] ?? "";
+    // Une case non cochée n'est pas envoyée du tout, donc isset donne true si cochée, false sinon
     $se_souvenir = isset($_POST["se_souvenir"]);
 
     if (empty($mail)) {
@@ -38,17 +55,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $erreurs[] = "Veuillez saisir votre mot de passe";
     }
 
+    // On ne va en BDD que s'il n'y a aucune erreur
     if (empty($erreurs)) {
+        // On cherche l'utilisateur qui a ce mail
         $requete = $pdo->prepare("SELECT * FROM utilisateurs WHERE mail = :mail");
         $requete->execute(["mail" => $mail]);
+        // Tableau avec les infos de l'utilisateur, ou false si le mail n'existe pas
         $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
 
+        // password_verify compare le mot de passe tapé avec le hash stocké en BDD
+        // Même message dans les deux cas pour ne pas dire si le mail existe ou non (sécurité)
         if ($utilisateur === false || !password_verify($password, $utilisateur["password"])) {
             $erreurs[] = "Mail ou mot de passe incorrect.";
         } else {
+            // Case "Se souvenir de moi" cochée : on crée un jeton
             if ($se_souvenir === true) {
+                // random_bytes(32) = 32 octets au hasard, bin2hex les transforme en 64 caractères lisibles
                 $jeton = bin2hex(random_bytes(32));
+                // On enregistre le jeton dans la ligne de cet utilisateur (WHERE id = son id)
                 $requete = $pdo->prepare("UPDATE utilisateurs SET jeton_souvenir = :jeton WHERE id = :id");
+                // Pas de fetch après un UPDATE : il ne renvoie pas de ligne
                 $requete->execute([
                     "jeton" => $jeton,
                     "id" => $utilisateur["id"],
@@ -64,9 +90,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     "samesite" => "Lax",
                 ];
 
+                // Le navigateur garde le même jeton dans un cookie
                 setcookie("jeton_souvenir", $jeton, $optionCookie);
             }
 
+            // Connexion réussie : nouveau numéro de session puis on mémorise l'utilisateur
             session_regenerate_id(true);
             $_SESSION["user_id"] = $utilisateur["id"];
             $_SESSION["user_name"] = $utilisateur["user_name"];
@@ -141,6 +169,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
 
                 <!-- FORMULAIRE CONNECTION -->
+                <!-- Affiche les erreurs s'il y en a. htmlspecialchars empêche d'injecter du HTML/JS dans la page -->
                 <?php if (!empty($erreurs)) : ?>
                     <div class="erreur">
                         <?php foreach ($erreurs as $erreur): ?>
