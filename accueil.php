@@ -75,7 +75,7 @@ if (isset($_GET["modifier"])) {
         <!-- PRESENTATION -->
         <section class="presentation">
             <div>
-                <h2>Bonjour</h2>
+                <h2>Bonjour <?= htmlspecialchars($_SESSION ["user_name"]) ?> </h2>
                 <p>Bienvenue sur votre espace de travail.</p>
             </div>
 
