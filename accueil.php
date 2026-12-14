@@ -59,7 +59,7 @@ if (isset($_GET["modifier"])) {
     <!-- MENU LATERAL -->
     <header>
         <h1>
-            <span class="logo-icon">✓</span>
+            <img id="img1" src="./img/coche bleu.webp" alt="coche bleu">
             <span>Task<span class="logo-blue">Hub</span></span>
         </h1>
 
