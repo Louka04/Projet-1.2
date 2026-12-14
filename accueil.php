@@ -49,7 +49,7 @@ if (isset($_GET["modifier"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TASK-HUB</title>
-    <link rel="stylesheet" href="./css/accueil.css">
+    <link rel="stylesheet" href="./CSS/accueil.css">
     <link rel="icon" href="./img/Icon.webp">
 </head>
 
@@ -196,6 +196,10 @@ if (isset($_GET["modifier"])) {
         <!-- LISTE DES TACHES -->
 
         <section class="tasks">
+
+        <?php if ($nbRestantes == 0) { ?>
+            <p class="vide">Aucune tâche en cours. Cliquez sur « + Ajouter une tâche » pour ajouter une tâche</p>
+    <?php } ?>
 
             <?php foreach ($taches as $tache) { ?>
                 <article class="task">

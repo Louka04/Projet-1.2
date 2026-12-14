@@ -249,12 +249,21 @@ button:hover {
 
 /* LISTE DES TÂCHES */
 
-.tasks {
-  padding: 0 22px 12px;
-  border: 1px solid #e2ecf9;
-  border-top: none;
-  border-radius: 0 0 8px 8px;
-  background-color: white;
+.vide {
+  padding: 25px;
+  border: 1px dashed #c4dcff;
+  border-radius: 8px;
+  color: #536b90;
+  text-align: center;
+}
+
+.vide {
+  margin: 15px 0 10px;
+  padding: 25px;
+  border: 1px dashed #c4dcff;
+  border-radius: 8px;
+  color: #536b90;
+  text-align: center;
 }
 
 .task {
