@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -50,6 +54,28 @@ header h1 {
   color: #2e79fd;
 }
 
+/* ANIMATION DU LOGO */
+@keyframes animation_logo {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#img1 {
+  animation: animation_logo 0.7s ease both;
+}
+
+header h1 > span {
+  display: inline-block;
+  animation: animation_logo 0.7s ease both;
+  animation-delay: 0.15s;
+}
+
 nav a {
   display: block;
   margin-bottom: 12px;
@@ -58,11 +84,32 @@ nav a {
   color: white;
   font-size: 14px;
   text-decoration: none;
+  transition: 0.4s;
+  animation: apparition_ancres ease 0.4s both;
 }
 
-nav a:first-child,
 nav a:hover {
   background-color: #2875ff;
+  padding-left: 25px;
+  transition: 0.4s;
+}
+
+@keyframes apparition_ancres {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+nav > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+nav > :nth-child(3) {
+  animation-delay: 0.3s;
 }
 
 .deconnexion {
@@ -77,11 +124,13 @@ nav a:hover {
   font-size: 14px;
   text-align: center;
   text-decoration: none;
+  transition: 0.4s;
 }
 
 .deconnexion:hover {
   background-color: #ff6b6b;
   color: white;
+  transition: 0.4s;
 }
 
 /* CONTENU PRINCIPAL */
@@ -101,15 +150,32 @@ main {
   margin-bottom: 30px;
 }
 
+@keyframes apparition_presentation {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .presentation h2 {
   margin: 0 0 5px;
   font-size: 32px;
+  animation: apparition_presentation 1.5s ease both;
 }
 
 .presentation p {
   margin: 0;
   color: #536b90;
   font-size: 16px;
+  animation: apparition_presentation 1.5s ease both;
+}
+
+.presentation p {
+  animation-delay: 0.3s;
 }
 
 /* BOUTONS */
@@ -121,6 +187,7 @@ button {
   background-color: #eaf3ff;
   color: #245eae;
   cursor: pointer;
+  animation: none;
 }
 
 button:hover {
@@ -135,6 +202,9 @@ button:hover {
 
 .presentation button:hover {
   background-color: #1765ed;
+  transform: translateY(-3px);
+  box-shadow: 0px 3px 9px 1px rgb(42, 42, 42);
+  transition: 0.4s;
 }
 
 /* TABLEAU DE BORD */
@@ -235,6 +305,31 @@ button:hover {
 
 .filter-bar > button {
   width: 90px;
+  transition: 0.3s;
+}
+
+.filter-bar > :nth-child(2):hover {
+  background-color: rgb(243, 238, 255);
+  color: rgb(117, 64, 217);
+  transform: translateY(-3px);
+  transition: 0.3s;
+  border-color: rgb(117, 64, 217);
+  box-shadow: 0px 3px 9px 1px;
+}
+
+.filter-bar > :nth-child(3):hover {
+  transform: translateY(-3px);
+  transition: 0.3s;
+  box-shadow: 0px 3px 9px 1px;
+}
+
+.filter-bar > :nth-child(4):hover {
+  background-color: rgb(232, 248, 240);
+  color: rgb(8, 121, 79);
+  transform: translateY(-3px);
+  transition: 0.3s;
+  border-color: rgb(8, 121, 79);
+  box-shadow: 0px 3px 9px 1px;
 }
 
 .filter-bar input,
@@ -308,12 +403,40 @@ button:hover {
 .actions button {
   padding: 8px 11px;
   font-size: 12px;
+  transition: 0.2s;
 }
 
 /* Bouton Terminer */
 .actions button:nth-child(1) {
   border-color: #c4dcff;
   color: #2264d1;
+}
+
+.actions button:nth-child(1):hover {
+  background-color: rgb(232, 248, 240);
+  color: rgb(8, 121, 79);
+  transform: translateY(-2px);
+  transition: 0.2s;
+  border-color: rgb(8, 121, 79);
+  box-shadow: 0px 1px 9px 0px;
+}
+
+.actions button:nth-child(2):hover {
+  background-color: rgb(252, 255, 151);
+  color: rgb(148, 143, 5);
+  transition: 0.2s;
+  border-color: rgb(148, 143, 5);
+  box-shadow: 0px 1px 9px 0px;
+}
+
+.actions button:nth-child(3):hover {
+  background-color: rgb(249, 153, 153);
+  color: rgb(129, 9, 9);
+  transform: translateY(2px);
+  transform: rotate(5deg);
+  transition: 0.2s;
+  border-color: rgb(129, 9, 9);
+  box-shadow: 0px 1px 9px 0px;
 }
 
 /* HISTORIQUE */
@@ -343,6 +466,18 @@ button:hover {
   gap: 15px;
   padding: 18px 0;
   border-top: 1px solid #edf2fa;
+  animation: apparition_elements_historique 1s ease both;
+}
+
+@keyframes apparition_elements_historique {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .history-check {

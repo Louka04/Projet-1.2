@@ -63,8 +63,9 @@ if (isset($_GET["modifier"])) {
         </h1>
 
         <nav>
-            <a href="#">Tableau de bord</a>
-            <a href="#">Mes tâches</a>
+            <a href="#dashboard">Tableau de bord</a>
+            <a href="#filters">Mes tâches</a>
+            <a href="#history">Historique</a>
         </nav>
         <a href="deconnexion.php" class="deconnexion" onclick="return confirm('Voulez-vous vraiment vous déconnecter ?')">Déconnexion</a>
     </header>
@@ -75,7 +76,7 @@ if (isset($_GET["modifier"])) {
         <!-- PRESENTATION -->
         <section class="presentation">
             <div>
-                <h2>Bonjour <?= htmlspecialchars($_SESSION ["user_name"]) ?> </h2>
+                <h2>Bonjour <?= htmlspecialchars($_SESSION["user_name"]) ?> </h2>
                 <p>Bienvenue sur votre espace de travail.</p>
             </div>
 
@@ -147,7 +148,7 @@ if (isset($_GET["modifier"])) {
 
 
         <!-- TABLEAU DE BORD -->
-        <section class="dashboard">
+        <section class="dashboard" id="dashboard">
             <h2>Tableau de bord</h2>
 
             <div class="stats">
@@ -174,7 +175,7 @@ if (isset($_GET["modifier"])) {
         </section>
 
         <!-- RECHERCHE ET FILTRES -->
-        <section class="filters">
+        <section class="filters" id="filters">
             <h2>Mes tâches</h2>
 
             <div class="filter-bar">
@@ -218,7 +219,7 @@ if (isset($_GET["modifier"])) {
         </section>
 
         <!-- HISTORIQUE DES TACHES TERMINEES -->
-        <section class="history">
+        <section class="history" id="history">
             <h2>Historique</h2>
             <p class="history-description">Retrouvez ici vos tâches terminées.</p>
 
