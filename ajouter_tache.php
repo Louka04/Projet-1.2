@@ -27,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $requete->execute([
         "titre" => $titre,
         "categorie" => $categorie, 
-        "user_id" => $SESSION["user_id"]
+        "user_id" => $_SESSION["user_id"]
     ]);
 
     header("Location: accueil.php");
