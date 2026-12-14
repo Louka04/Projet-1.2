@@ -1,39 +1,56 @@
 <?php
+// Démarre la session pour pouvoir utiliser $_SESSION
 session_start();
 
+// Page protégée : si personne n'est connecté (user_id n'existe pas), on renvoie vers la connexion
+// ! veut dire "pas" : !isset = "n'existe pas"
 if (!isset($_SESSION["user_id"])) {
     header("Location: connect_screen.php");
-    exit;
+    exit; // arrête le script ici
 }
 
+// Donne accès à $pdo (la connexion à la base de données)
 require_once "connexion.php";
 
+// Les tâches en cours de la personne connectée
+// prepare + :user_id = requête "à trous", la valeur est envoyée à part (protège des injections SQL)
 $requete = $pdo->prepare("SELECT * FROM taches WHERE statut = 'en_cours' AND user_id = :user_id");
+// execute remplit le trou avec l'id de l'utilisateur connecté (gardé dans la session)
 $requete->execute(["user_id" => $_SESSION["user_id"]]);
+// fetchAll récupère toutes les lignes trouvées, sous forme de tableau
 $taches = $requete->fetchAll();
 
+// Même chose pour les tâches terminées (pour l'historique)
 $requete = $pdo->prepare("SELECT * FROM taches WHERE statut = 'terminee' AND user_id = :user_id");
 $requete->execute(["user_id" => $_SESSION["user_id"]]);
 $tachesTerminees = $requete->fetchAll();
 
+// Statistiques du tableau de bord : count compte le nombre d'éléments d'un tableau
 $nbRestantes = count($taches);
 $nbTerminees = count($tachesTerminees);
 $nbTotal = $nbRestantes + $nbTerminees;
 
+// Pourcentage de tâches terminées, arrondi avec round
+// Le if évite de diviser par zéro quand l'utilisateur n'a encore aucune tâche
 if ($nbTotal > 0) {
     $progression = round($nbTerminees * 100 / $nbTotal);
 } else {
     $progression = 0;
 }
 
+// Bouton Modifier : l'URL devient accueil.php?modifier=12
+// On va chercher cette tâche pour pré-remplir le formulaire de modification
 if (isset($_GET["modifier"])) {
+    // AND user_id : on ne peut pas ouvrir la tâche d'un autre utilisateur en changeant le numéro dans l'URL
     $requete = $pdo->prepare("SELECT * FROM taches WHERE id = :id AND user_id = :user_id");
     $requete->execute([
         "id" => $_GET["modifier"],
         "user_id" => $_SESSION["user_id"]
     ]);
+    // fetch récupère une seule ligne (une seule tâche), ou false si rien n'est trouvé
     $tacheAModifier = $requete->fetch();
 
+    // Tâche introuvable (ou pas à nous) : on recharge l'accueil normal, sans formulaire
     if (!$tacheAModifier) {
         header("Location: accueil.php");
         exit;
@@ -62,11 +79,13 @@ if (isset($_GET["modifier"])) {
             <span>Task<span class="logo-blue">Hub</span></span>
         </h1>
 
+        <!-- Liens vers les sections de la page (ancres) : le # renvoie vers l'id de la section -->
         <nav>
     <a href="#tableau-de-bord">Tableau de bord</a>
     <a href="#mes-taches">Mes tâches</a>
     <a href="#historique">Historique</a>
         </nav>
+        <!-- Bouton déconnexion en bas du menu : return confirm() bloque le lien si on clique sur Annuler -->
         <a href="deconnexion.php" class="deconnexion" onclick="return confirm('Voulez-vous vraiment vous déconnecter ?')">Déconnexion</a>
     </header>
 
@@ -76,6 +95,8 @@ if (isset($_GET["modifier"])) {
         <!-- PRESENTATION -->
         <section class="presentation">
             <div>
+                <!-- Le nom de l'utilisateur est gardé dans la session depuis la connexion -->
+                <!-- htmlspecialchars : si le nom contient du code HTML, il s'affiche comme du texte (protège contre le XSS) -->
                 <h2>Bonjour <?= htmlspecialchars($_SESSION ["user_name"]) ?> </h2>
                 <p>Bienvenue sur votre espace de travail.</p>
             </div>
@@ -114,10 +135,13 @@ if (isset($_GET["modifier"])) {
             </form>
         </section>
 
+        <!-- FORMULAIRE MODIFIER : affiché seulement si on a cliqué sur Modifier ($tacheAModifier existe) -->
         <?php if (isset($tacheAModifier)) { ?>
             <section id="formulaire-modifier">
                 <h2>Modifier la tâche</h2>
+                <!-- POST : le texte tapé est envoyé dans le formulaire, pas dans l'URL -->
                 <form action="modifier_tache.php" method="POST">
+                    <!-- Champ caché : envoie l'id de la tâche à modifier_tache.php sans l'afficher -->
                     <input type="hidden" name="id" value="<?= $tacheAModifier["id"] ?>">
 
                     <div>
@@ -125,6 +149,7 @@ if (isset($_GET["modifier"])) {
                         <input type="text" id="titre-modifier" name="titre" value="<?= htmlspecialchars($tacheAModifier["titre"]) ?>" maxlength="255" required>
                     </div>
 
+                    <!-- value="..." pré-remplit le titre ; selected pré-choisit la catégorie actuelle de la tâche -->
                     <div>
                         <label for="categorie-modifier">Catégorie</label>
                         <select id="categorie-modifier" name="categorie" required>
@@ -141,6 +166,7 @@ if (isset($_GET["modifier"])) {
                     </div>
 
                     <button type="submit">Enregistrer les modifications</button>
+                    <!-- Annuler : on recharge accueil.php sans ?modifier=, donc le formulaire disparaît -->
                     <button type="button" onclick="location.href='accueil.php'">Annuler</button>
                 </form>
             </section>
@@ -151,6 +177,7 @@ if (isset($_GET["modifier"])) {
         <section class="dashboard" id='tableau-de-bord'>
             <h2>Tableau de bord</h2>
 
+            <!-- Les chiffres sont calculés en haut du fichier, ici on les affiche simplement -->
             <div class="stats">
                 <div class="card">
                     <h3>Total</h3>
@@ -198,10 +225,12 @@ if (isset($_GET["modifier"])) {
 
         <section class="tasks">
 
+        <!-- Message affiché quand il n'y a aucune tâche en cours -->
         <?php if ($nbRestantes == 0) { ?>
             <p class="vide">Aucune tâche en cours. Cliquez sur « + Ajouter une tâche » pour ajouter une tâche</p>
     <?php } ?>
 
+            <!-- foreach : on répète ce bloc HTML pour chaque tâche en cours -->
             <?php foreach ($taches as $tache) { ?>
                 <article class="task">
                     <div>
@@ -209,6 +238,7 @@ if (isset($_GET["modifier"])) {
                         <p data-categorie="<?= htmlspecialchars($tache["categorie"]) ?>"><?= htmlspecialchars($tache["categorie"]) ?></p>
                     </div>
 
+                    <!-- confirm() demande une confirmation, puis location.href envoie vers la page avec l'id de la tâche dans l'URL -->
                     <div class="actions">
                         <button onclick="if (confirm('Terminer cette tâche ?')) 
                 { location.href='terminer_tache.php?id=<?= $tache["id"] ?>' }">Terminer</button>
@@ -227,6 +257,7 @@ if (isset($_GET["modifier"])) {
             <h2>Historique</h2>
             <p class="history-description">Retrouvez ici vos tâches terminées.</p>
 
+            <!-- Message affiché quand aucune tâche n'est terminée -->
             <?php if ($nbTerminees == 0) { ?>
                 <p class="vide">Aucune tâche terminée pour l'instant.</p>
             <?php } ?>
@@ -240,6 +271,7 @@ if (isset($_GET["modifier"])) {
                         <p class="history-category"><?= htmlspecialchars($tache["categorie"]) ?></p>
                         <p class="history-date">
                             Terminée le
+                            <!-- strtotime lit la date de la BDD, date() l'affiche au format français (ex : 14/12/2026 à 15:06) -->
                             <time><?= date("d/m/Y à H:i", strtotime($tache["date_fin"])) ?></time>
                         </p>
                     </div>
