@@ -68,6 +68,7 @@ if (isset($_GET["modifier"])) {
             <a href="#">Mes tâches</a>
             <a href="#">Priorités</a>
         </nav>
+        <a href="deconnexion.php" class="deconnexion" onclick="return confirm('Voulez-vous vraiment vous déconnecter ?')">Déconnexion</a>
     </header>
 
     <!-- CONTENU PRINCIPAL -->

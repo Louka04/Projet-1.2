@@ -65,6 +65,25 @@ nav a:hover {
     background-color: #2875ff;
 }
 
+.deconnexion {
+    position: absolute;
+    bottom: 25px;
+    left: 15px;
+    right: 15px;
+    padding: 15px;
+    border: 1px solid #ff6b6b;
+    border-radius: 7px;
+    color: #ff6b6b;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.deconnexion:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
 /* CONTENU PRINCIPAL */
 
 main {
