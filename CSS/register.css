@@ -3,10 +3,10 @@
 :root {
   --color_background_1: #242e45;
   --color_background_2: #192032;
-  --color_form: rgb(18, 30, 49);
+  --color_form: rgb(24, 38, 62);
   --color_button: #165cf9;
   --color_HUB: #2e79fd;
-  --color_text: rgb(245, 247, 235);
+  --color_text: #f5f7f7;
 }
 
 * {
@@ -18,13 +18,16 @@
 body {
   background: var(--color_background_1);
   background: radial-gradient(
-    circle,
-    var(--color_background_2) 50%,
-    var(--color_background_1) 100%
+    circle at top left,
+    var(--color_background_1),
+    #1b2335,
+    var(--color_background_2),
+    #0a111e
   );
   font-family: "Inter";
   color: var(--color_text);
-  height: 100vh;
+  min-height: 100vh;
+  padding: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -34,16 +37,24 @@ body {
   color: var(--color_HUB);
 }
 
+/* le main prend toute la largeur pour que le cadre puisse s'élargir */
+.main_container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .form_container {
-  border: 2px solid var(--color_HUB);
-  box-shadow: 0 0 5px 1px var(--color_button);
+  border: 1.3px solid var(--color_button);
+  box-shadow: 0 0 13px 4px rgb(30, 44, 69);
   min-height: 450px;
-  min-width: 400px;
+  width: 100%;
+  max-width: 480px;
   padding: 30px;
   padding-bottom: 40px;
   margin-bottom: 50px;
-  background-color: var(--color_background_1);
-  border-radius: 3px;
+  background-color: #121e31;
+  border-radius: 5px;
 }
 
 /* LOGO TASK HUB */
@@ -90,26 +101,31 @@ body {
 }
 
 .form div div {
-  border: 1px solid rgba(255, 255, 255, 0.255);
+  border: 1.3px solid var(--color_background_1);
   background-color: var(--color_form);
   color: var(--color_text);
   margin-top: 5px;
-  padding: 8px;
-  border-radius: 5px;
+  padding: 7px;
+  border-radius: 3px;
   display: flex;
-  gap: 5px;
-  min-width: 300px;
+  gap: 7px;
 }
 
 .form div input {
   border: none;
   color: var(--color_text);
-  background-color: var(--color_background_2);
+  background-color: var(--color_form);
+  flex: 1;
+  min-width: 0;
+}
+
+.form div input::placeholder {
+  color: #ffffffa5;
 }
 
 .form_content:focus {
   outline: none;
-  border-bottom: 2px solid var(--color_HUB);
+  border-bottom: 2px solid #4a90e2;
 }
 
 .form div div img {
@@ -125,17 +141,18 @@ body {
 }
 
 #sign_in {
-  min-width: 250px;
+  width: 100%;
   min-height: 40px;
   margin-top: 10px;
-  border-radius: 5px;
+  font-size: 15px;
+  border-radius: 3px;
   border: none;
   background-color: var(--color_button);
   color: var(--color_text);
+  cursor: pointer;
+  transition: transform 150ms ease;
 }
 
 #sign_in:hover {
-  transform: scale(110%);
-  transition: 50ms;
-  cursor: pointer;
+  transform: scale(1.1);
 }

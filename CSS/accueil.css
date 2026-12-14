@@ -1,443 +1,601 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background-color: #f3f8ff;
-    color: #182c4c;
-    font-family: Arial, sans-serif;
-    line-height: 1.5;
+  margin: 0;
+  background-color: #f3f8ff;
+  color: #182c4c;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
 }
 
 button,
 input,
 select {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
 }
 
 /* MENU À GAUCHE */
 
 header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 240px;
-    height: 100%;
-    padding: 25px 15px;
-    background-color: #121E31;
-    color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100%;
+  padding: 25px 15px;
+  background-color: #121e31;
+  color: white;
 }
 
 header h1 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 0 0 40px;
-    color: white;
-    font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 40px;
+  color: white;
+  font-size: 26px;
 }
 
 #img1 {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
 }
 
 .logo-blue {
-    color: #2E79FD;
+  color: #2e79fd;
 }
 
 nav a {
-    display: block;
-    margin-bottom: 12px;
-    padding: 15px;
-    border-radius: 7px;
-    color: white;
-    font-size: 14px;
-    text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  padding: 15px;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
 }
 
 nav a:first-child,
 nav a:hover {
-    background-color: #2875ff;
+  background-color: #2875ff;
 }
 
 .deconnexion {
-    position: absolute;
-    bottom: 25px;
-    left: 15px;
-    right: 15px;
-    padding: 15px;
-    border: 1px solid #ff6b6b;
-    border-radius: 7px;
-    color: #ff6b6b;
-    font-size: 14px;
-    text-align: center;
-    text-decoration: none;
+  position: absolute;
+  bottom: 25px;
+  left: 15px;
+  right: 15px;
+  padding: 15px;
+  border: 1px solid #ff6b6b;
+  border-radius: 7px;
+  color: #ff6b6b;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
 }
 
 .deconnexion:hover {
-    background-color: #ff6b6b;
-    color: white;
+  background-color: #ff6b6b;
+  color: white;
 }
 
 /* CONTENU PRINCIPAL */
 
 main {
-    margin-left: 240px;
-    padding: 40px 35px;
+  margin-left: 240px;
+  padding: 40px 35px;
 }
 
 /* PRÉSENTATION */
 
 .presentation {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .presentation h2 {
-    margin: 0 0 5px;
-    font-size: 32px;
+  margin: 0 0 5px;
+  font-size: 32px;
 }
 
 .presentation p {
-    margin: 0;
-    color: #536b90;
-    font-size: 16px;
+  margin: 0;
+  color: #536b90;
+  font-size: 16px;
 }
 
 /* BOUTONS */
 
 button {
-    padding: 10px 14px;
-    border: 1px solid #dce7f6;
-    border-radius: 6px;
-    background-color: #eaf3ff;
-    color: #245eae;
-    cursor: pointer;
+  padding: 10px 14px;
+  border: 1px solid #dce7f6;
+  border-radius: 6px;
+  background-color: #eaf3ff;
+  color: #245eae;
+  cursor: pointer;
 }
 
 button:hover {
-    background-color: #d8e9ff;
+  background-color: #d8e9ff;
 }
 
 .presentation button {
-    border-color: #2875ff;
-    background-color: #2875ff;
-    color: white;
+  border-color: #2875ff;
+  background-color: #2875ff;
+  color: white;
 }
 
 .presentation button:hover {
-    background-color: #1765ed;
+  background-color: #1765ed;
 }
 
 /* TABLEAU DE BORD */
 
 .dashboard {
-    margin-bottom: 28px;
+  margin-bottom: 28px;
 }
 
 .dashboard h2 {
-    margin: 0 0 16px;
-    font-size: 21px;
+  margin: 0 0 16px;
+  font-size: 21px;
 }
 
 .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .card {
-    flex: 1;
-    min-width: 150px;
-    padding: 20px;
-    border: 1px solid #dce7f6;
-    border-radius: 8px;
-    background-color: white;
+  flex: 1;
+  min-width: 150px;
+  padding: 20px;
+  border: 1px solid #dce7f6;
+  border-radius: 8px;
+  background-color: white;
 }
 
 .card h3 {
-    margin: 0 0 12px;
-    color: #536b90;
-    font-size: 14px;
-    font-weight: normal;
+  margin: 0 0 12px;
+  color: #536b90;
+  font-size: 14px;
+  font-weight: normal;
 }
 
 .card p {
-    margin: 0;
-    font-size: 26px;
-    font-weight: bold;
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
 }
 
 /* Carte 1 : Total */
 .card:nth-child(1) {
-    background-color: #f8fbff;
-    border-color: #6aa8f8;
+  background-color: #f8fbff;
+  border-color: #6aa8f8;
 }
 
 /* Carte 2 : Terminées */
 .card:nth-child(2) {
-    background-color: #e8f8f0;
-    border-color: #bcebd5;
+  background-color: #e8f8f0;
+  border-color: #bcebd5;
 }
 
 .card:nth-child(2) h3 {
-    color: #08794f;
+  color: #08794f;
 }
 
 /* Carte 3 : Restantes */
 .card:nth-child(3) {
-    background-color: #eaf3ff;
-    border-color: #c4dcff;
+  background-color: #eaf3ff;
+  border-color: #c4dcff;
 }
 
 .card:nth-child(3) h3 {
-    color: #2264d1;
+  color: #2264d1;
 }
 
 /* Carte 4 : Progression */
 .card:nth-child(4) {
-    background-color: #f3eeff;
-    border-color: #ded0ff;
+  background-color: #f3eeff;
+  border-color: #ded0ff;
 }
 
 .card:nth-child(4) h3 {
-    color: #7540d6;
+  color: #7540d6;
 }
 
 /* RECHERCHE ET FILTRES */
 
 .filters {
-    padding: 22px;
-    border: 1px solid #e2ecf9;
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    background-color: white;
+  padding: 22px;
+  border: 1px solid #e2ecf9;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background-color: white;
 }
 
 .filters h2 {
-    margin: 0 0 18px;
-    font-size: 21px;
+  margin: 0 0 18px;
+  font-size: 21px;
 }
 
 .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.filter-bar > button {
+  width: 90px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 10px 12px;
+  border: 1px solid #dce7f6;
+  border-radius: 6px;
+  background-color: white;
+  color: #182c4c;
+  width: 25%;
 }
 
 /* LISTE DES TÂCHES */
 
 .tasks {
-    padding: 0 22px 12px;
-    border: 1px solid #e2ecf9;
-    border-top: none;
-    border-radius: 0 0 8px 8px;
-    background-color: white;
+  padding: 0 22px 12px;
+  border: 1px solid #e2ecf9;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background-color: white;
 }
 
 .task {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 0;
-    border-top: 1px solid #edf2fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #edf2fa;
 }
 
 .task h3 {
-    margin: 0 0 8px;
-    font-size: 14px;
+  margin: 0 0 8px;
+  font-size: 14px;
 }
 
 .task p {
-    display: inline-block;
-    margin: 0;
-    padding: 4px 9px;
-    border-radius: 6px;
-    background-color: #eaf3ff;
-    color: #2264d1;
-    font-size: 12px;
+  display: inline-block;
+  margin: 0;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background-color: #eaf3ff;
+  color: #2264d1;
+  font-size: 12px;
 }
 
-/* 2ème tâche : catégorie Travail */
+/* Catégorie Travail */
 .task:nth-child(2) p {
-    background-color: #f2ecff;
-    color: #7540d6;
+  background-color: #f2ecff;
+  color: #7540d6;
+}
+
+/* Catégorie Études*/
+.task p[data-categorie="Études"] {
+  background-color: #fff6db;
+  color: #a86b00;
+}
+
+/* Catégorie Personnel*/
+.task p[data-categorie="Personnel"] {
+  background-color: #ffecec;
+  color: #d63a3a;
 }
 
 .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .actions button {
-    padding: 8px 11px;
-    font-size: 12px;
+  padding: 8px 11px;
+  font-size: 12px;
 }
 
 /* Bouton Terminer */
 .actions button:nth-child(1) {
-    border-color: #c4dcff;
-    color: #2264d1;
+  border-color: #c4dcff;
+  color: #2264d1;
 }
 
 /* HISTORIQUE */
 
 .history {
-    margin-top: 28px;
-    padding: 22px;
-    border: 1px solid #e2ecf9;
-    border-radius: 8px;
-    background-color: white;
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid #e2ecf9;
+  border-radius: 8px;
+  background-color: white;
 }
 
 .history h2 {
-    margin: 0 0 8px;
-    font-size: 21px;
+  margin: 0 0 8px;
+  font-size: 21px;
 }
 
 .history-description {
-    margin: 0 0 20px;
-    color: #536b90;
-    font-size: 14px;
+  margin: 0 0 20px;
+  color: #536b90;
+  font-size: 14px;
 }
 
 .history-task {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 18px 0;
-    border-top: 1px solid #edf2fa;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-top: 1px solid #edf2fa;
 }
 
 .history-check {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: #0aad72;
-    color: white;
-    font-weight: bold;
-    text-align: center;
-    line-height: 28px;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #0aad72;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  line-height: 28px;
 }
 
 .history-details {
-    flex: 1;
+  flex: 1;
 }
 
 .history-details h3 {
-    margin: 0 0 8px;
-    color: #536b90;
-    font-size: 14px;
-    text-decoration: line-through;
+  margin: 0 0 8px;
+  color: #536b90;
+  font-size: 14px;
+  text-decoration: line-through;
 }
 
 .history-category {
-    display: inline-block;
-    margin: 0 0 8px;
-    padding: 4px 9px;
-    border-radius: 6px;
-    background-color: #e6faf2;
-    color: #08794f;
-    font-size: 12px;
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background-color: #e6faf2;
+  color: #08794f;
+  font-size: 12px;
 }
 
 .history-date {
-    margin: 0;
-    color: #536b90;
-    font-size: 12px;
+  margin: 0;
+  color: #536b90;
+  font-size: 12px;
 }
 
 .history-status {
-    padding: 5px 10px;
-    border-radius: 6px;
-    background-color: #e6faf2;
-    color: #08794f;
-    font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #e6faf2;
+  color: #08794f;
+  font-size: 12px;
+}
+
+/* FORMULAIRE AJOUTER UNE TÂCHE */
+@keyframes apparition_formulaire {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#formulaire-tache {
+  margin-bottom: 28px;
+  padding: 22px;
+  border: 1px solid #e2ecf9;
+  border-radius: 8px;
+  background-color: white;
+  animation: apparition_formulaire 0.3s ease both;
+}
+
+#formulaire-tache h2 {
+  margin: 0 0 18px;
+  font-size: 21px;
+}
+
+#formulaire-tache form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#formulaire-tache form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 200px;
+}
+
+#formulaire-tache label {
+  color: #536b90;
+  font-size: 14px;
+}
+
+#formulaire-tache input,
+#formulaire-tache select {
+  padding: 10px 12px;
+  border: 1px solid #dce7f6;
+  border-radius: 6px;
+  background-color: white;
+  color: #182c4c;
+}
+
+#formulaire-tache input:focus,
+#formulaire-tache select:focus {
+  outline: none;
+  border-color: #2875ff;
+}
+
+#formulaire-tache button[type="submit"] {
+  border-color: #2875ff;
+  background-color: #2875ff;
+  color: white;
+}
+
+#formulaire-tache button[type="submit"]:hover {
+  background-color: #1765ed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #formulaire-tache {
+    animation: none;
+  }
+}
+
+/* ÉCRANS MOYENS : la barre de filtres passe sur deux lignes */
+
+@media (max-width: 1100px) {
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .filter-bar input {
+    width: 100%;
+  }
+
+  .filter-bar > button,
+  .filter-bar select {
+    flex: 1;
+    width: auto;
+  }
 }
 
 /* TÉLÉPHONES */
 
 @media (max-width: 700px) {
-    header {
-        position: static;
-        width: 100%;
-        height: auto;
-        padding: 20px 15px;
-    }
+  body {
+    display: flex;
+    flex-direction: column;
+  }
 
-    header h1 {
-        margin-bottom: 20px;
-    }
+  header {
+    display: contents;
+  }
 
-    nav {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
+  header h1 {
+    margin: 0;
+    padding: 20px 15px;
+    background-color: #121e31;
+  }
 
-    nav a {
-        margin-bottom: 0;
-        padding: 10px;
-        font-size: 12px;
-    }
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 15px 20px;
+    background-color: #121e31;
+  }
 
-    main {
-        margin-left: 0;
-        padding: 25px 16px;
-    }
+  .deconnexion {
+    position: static;
+    order: 1;
+    margin: 0 16px 25px;
+  }
 
-    .presentation {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+  .filter-bar select {
+    flex: 1 1 100%;
+  }
 
-    .presentation h2 {
-        font-size: 28px;
-    }
+  nav a {
+    margin-bottom: 0;
+    padding: 10px;
+    font-size: 12px;
+  }
 
-    .presentation button {
-        width: 100%;
-    }
+  main {
+    margin-left: 0;
+    padding: 25px 16px;
+  }
 
-    .stats {
-        gap: 10px;
-    }
+  .presentation {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    .card {
-        min-width: 120px;
-        padding: 16px;
-    }
+  .presentation h2 {
+    font-size: 28px;
+  }
 
-    .filters {
-        padding: 18px 16px;
-    }
+  .presentation button {
+    width: 100%;
+  }
 
-    .filter-bar input,
-    .filter-bar select {
-        width: 100%;
-    }
+  .stats {
+    gap: 10px;
+  }
 
-    .tasks {
-        padding: 0 16px 12px;
-    }
+  .card {
+    min-width: 120px;
+    padding: 16px;
+  }
 
-    .history {
-        padding: 18px 16px;
-    }
+  .filters {
+    padding: 18px 16px;
+  }
 
-    .history-task {
-        flex-wrap: wrap;
-    }
+  .filter-bar input,
+  .filter-bar select {
+    width: 100%;
+  }
+
+  .tasks {
+    padding: 0 16px 12px;
+  }
+  .task {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+
+  .history {
+    padding: 18px 16px;
+  }
+
+  .history-task {
+    flex-wrap: wrap;
+  }
+
+  #formulaire-tache {
+    padding: 18px 16px;
+  }
+
+  #formulaire-tache form > div,
+  #formulaire-tache button {
+    flex: 1 1 100%;
+  }
 }

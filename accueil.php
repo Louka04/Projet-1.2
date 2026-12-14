@@ -27,19 +27,18 @@ if ($nbTotal > 0) {
 }
 
 if (isset($_GET["modifier"])) {
-    $requete = $pdo->prepare("SELECT * FROM taches WHERE id = :id AND user_id = :user_id" );
+    $requete = $pdo->prepare("SELECT * FROM taches WHERE id = :id AND user_id = :user_id");
     $requete->execute([
         "id" => $_GET["modifier"],
         "user_id" => $_SESSION["user_id"]
     ]);
     $tacheAModifier = $requete->fetch();
-    
-     if (!$tacheAModifier) {
+
+    if (!$tacheAModifier) {
         header("Location: accueil.php");
         exit;
     }
-    
-    }
+}
 
 ?>
 
@@ -66,7 +65,6 @@ if (isset($_GET["modifier"])) {
         <nav>
             <a href="#">Tableau de bord</a>
             <a href="#">Mes tâches</a>
-            <a href="#">Priorités</a>
         </nav>
         <a href="deconnexion.php" class="deconnexion" onclick="return confirm('Voulez-vous vraiment vous déconnecter ?')">Déconnexion</a>
     </header>
@@ -81,6 +79,8 @@ if (isset($_GET["modifier"])) {
                 <p>Bienvenue sur votre espace de travail.</p>
             </div>
 
+
+            <!-- document.getElementById JS pour selectionner le boutton et ('formulaire-tache').hidden = false pour désactiver le hidden de formulaire-tache -->
             <button type="button" onclick="document.getElementById('formulaire-tache').hidden = false">
                 + Ajouter une tâche
             </button>
@@ -114,30 +114,36 @@ if (isset($_GET["modifier"])) {
         </section>
 
         <?php if (isset($tacheAModifier)) { ?>
-        <section id="formulaire-modifier">
-        <h2>Modifier la tâche</h2>
-        <form action="modifier_tache.php" method="POST">
-        <input type="hidden" name="id" value="<?= $tacheAModifier["id"] ?>">
+            <section id="formulaire-modifier">
+                <h2>Modifier la tâche</h2>
+                <form action="modifier_tache.php" method="POST">
+                    <input type="hidden" name="id" value="<?= $tacheAModifier["id"] ?>">
 
-        <div>
-            <label for="titre-modifier">Nom de la tâche</label>
-            <input type="text" id="titre-modifier" name="titre" value="<?= htmlspecialchars($tacheAModifier["titre"]) ?>" maxlength="255" required>
-        </div>
+                    <div>
+                        <label for="titre-modifier">Nom de la tâche</label>
+                        <input type="text" id="titre-modifier" name="titre" value="<?= htmlspecialchars($tacheAModifier["titre"]) ?>" maxlength="255" required>
+                    </div>
 
-        <div>
-            <label for="categorie-modifier">Catégorie</label>
-            <select id="categorie-modifier" name="categorie" required>
-                <option value="Travail" <?php if ($tacheAModifier["categorie"] == "Travail") { echo "selected"; } ?>>Travail</option>
-                <option value="Études" <?php if ($tacheAModifier["categorie"] == "Études") { echo "selected"; } ?>>Études</option>
-                <option value="Personnel" <?php if ($tacheAModifier["categorie"] == "Personnel") { echo "selected"; } ?>>Personnel</option>
-            </select>
-        </div>
+                    <div>
+                        <label for="categorie-modifier">Catégorie</label>
+                        <select id="categorie-modifier" name="categorie" required>
+                            <option value="Travail" <?php if ($tacheAModifier["categorie"] == "Travail") {
+                                                        echo "selected";
+                                                    } ?>>Travail</option>
+                            <option value="Études" <?php if ($tacheAModifier["categorie"] == "Études") {
+                                                        echo "selected";
+                                                    } ?>>Études</option>
+                            <option value="Personnel" <?php if ($tacheAModifier["categorie"] == "Personnel") {
+                                                            echo "selected";
+                                                        } ?>>Personnel</option>
+                        </select>
+                    </div>
 
-        <button type="submit">Enregistrer les modifications</button>
-        <button type="button" onclick="location.href='accueil.php'">Annuler</button>
-    </form>
-</section>
-<?php } ?>
+                    <button type="submit">Enregistrer les modifications</button>
+                    <button type="button" onclick="location.href='accueil.php'">Annuler</button>
+                </form>
+            </section>
+        <?php } ?>
 
 
         <!-- TABLEAU DE BORD -->
@@ -191,25 +197,25 @@ if (isset($_GET["modifier"])) {
 
         <section class="tasks">
 
-    <?php foreach ($taches as $tache) { ?>
-        <article class="task">
-            <div>
-                <h3><?= htmlspecialchars ($tache["titre"]) ?></h3>
-                <p><?= htmlspecialchars ($tache["categorie"]) ?></p>
-            </div>
+            <?php foreach ($taches as $tache) { ?>
+                <article class="task">
+                    <div>
+                        <h3><?= htmlspecialchars($tache["titre"]) ?></h3>
+                        <p data-categorie="<?= htmlspecialchars($tache["categorie"]) ?>"><?= htmlspecialchars($tache["categorie"]) ?></p>
+                    </div>
 
-            <div class="actions">
-                <button onclick="if (confirm('Terminer cette tâche ?')) 
+                    <div class="actions">
+                        <button onclick="if (confirm('Terminer cette tâche ?')) 
                 { location.href='terminer_tache.php?id=<?= $tache["id"] ?>' }">Terminer</button>
-                <button onclick="if (confirm('Voulez-vous modifier cette tâche ?'))
+                        <button onclick="if (confirm('Voulez-vous modifier cette tâche ?'))
                 { location.href='accueil.php?modifier=<?= $tache["id"] ?>' }">Modifier</button>
-                <button onclick="if (confirm('Supprimer cette tâche ?')) 
+                        <button onclick="if (confirm('Supprimer cette tâche ?')) 
                 { location.href='supprimer_tache.php?id=<?= $tache["id"] ?>' }">Supprimer</button>
-            </div>
-        </article>
-    <?php } ?>
+                    </div>
+                </article>
+            <?php } ?>
 
-</section>
+        </section>
 
         <!-- HISTORIQUE DES TACHES TERMINEES -->
         <section class="history">
@@ -217,20 +223,20 @@ if (isset($_GET["modifier"])) {
             <p class="history-description">Retrouvez ici vos tâches terminées.</p>
 
             <?php foreach ($tachesTerminees as $tache) { ?>
-            <article class="history-task">
-                <div class="history-check" aria-hidden="true">✓</div>
+                <article class="history-task">
+                    <div class="history-check" aria-hidden="true">✓</div>
 
-                <div class="history-details">
-                    <h3><?= htmlspecialchars($tache["titre"]) ?></h3>
-                    <p class="history-category"><?= htmlspecialchars($tache["categorie"]) ?></p>
-                    <p class="history-date">
-                        Terminée le
-                        <time><?= date("d/m/Y à H:i", strtotime($tache["date_fin"])) ?></time>
-                    </p>
-                </div>
+                    <div class="history-details">
+                        <h3><?= htmlspecialchars($tache["titre"]) ?></h3>
+                        <p class="history-category"><?= htmlspecialchars($tache["categorie"]) ?></p>
+                        <p class="history-date">
+                            Terminée le
+                            <time><?= date("d/m/Y à H:i", strtotime($tache["date_fin"])) ?></time>
+                        </p>
+                    </div>
 
-                <span class="history-status">Terminée</span>
-            </article>
+                    <span class="history-status">Terminée</span>
+                </article>
             <?php } ?>
         </section>
 
