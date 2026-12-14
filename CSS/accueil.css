@@ -250,14 +250,6 @@ button:hover {
 /* LISTE DES TÂCHES */
 
 .vide {
-  padding: 25px;
-  border: 1px dashed #c4dcff;
-  border-radius: 8px;
-  color: #536b90;
-  text-align: center;
-}
-
-.vide {
   margin: 15px 0 10px;
   padding: 25px;
   border: 1px dashed #c4dcff;

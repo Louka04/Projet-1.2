@@ -227,6 +227,10 @@ if (isset($_GET["modifier"])) {
             <h2>Historique</h2>
             <p class="history-description">Retrouvez ici vos tâches terminées.</p>
 
+            <?php if ($nbTerminees == 0) { ?>
+                <p class="vide">Aucune tâche terminée pour l'instant.</p>
+            <?php } ?>
+            
             <?php foreach ($tachesTerminees as $tache) { ?>
                 <article class="history-task">
                     <div class="history-check" aria-hidden="true">✓</div>
