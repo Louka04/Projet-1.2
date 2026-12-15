@@ -72,42 +72,45 @@ if (isset($_GET["modifier"])) {
 
 <body>
 
-    <!-- MENU LATERAL -->
+    <!-- ========== MENU À GAUCHE ========== -->
     <header>
+
+        <!-- Logo -->
         <h1>
             <img id="img1" src="./img/coche bleu.webp" alt="coche bleu">
             <span>Task<span class="logo-blue">Hub</span></span>
         </h1>
 
-        <!-- Liens vers les sections de la page (ancres) : le # renvoie vers l'id de la section -->
+        <!-- Liens du menu : "#mes-taches" descend jusqu'à la section qui a id="mes-taches" -->
         <nav>
             <a href="#tableau-de-bord">Tableau de bord</a>
             <a href="#mes-taches">Mes tâches</a>
             <a href="#historique">Historique</a>
         </nav>
-        <!-- Bouton déconnexion en bas du menu : return confirm() bloque le lien si on clique sur Annuler -->
+
+        <!-- Déconnexion : si on clique sur Annuler dans la fenêtre, le lien est bloqué -->
         <a href="deconnexion.php" class="deconnexion" onclick="return confirm('Voulez-vous vraiment vous déconnecter ?')">Déconnexion</a>
     </header>
 
-    <!-- CONTENU PRINCIPAL -->
+    <!-- ========== CONTENU PRINCIPAL ========== -->
     <main>
 
-        <!-- PRESENTATION -->
+        <!-- ========== BONJOUR ========== -->
         <section class="presentation">
             <div>
-                <!-- Le nom de l'utilisateur est gardé dans la session depuis la connexion -->
-                <!-- htmlspecialchars : si le nom contient du code HTML, il s'affiche comme du texte (protège contre le XSS) -->
+                <!-- Le nom vient de la session (enregistré à la connexion) -->
                 <h2>Bonjour <?= htmlspecialchars($_SESSION["user_name"]) ?> </h2>
                 <p>Bienvenue sur votre espace de travail.</p>
             </div>
 
-            <!-- document.getElementById JS pour selectionner le boutton et ('formulaire-tache').hidden = false pour désactiver le hidden de formulaire-tache -->
+            <!-- Au clic, on affiche le formulaire d'ajout (on enlève son "hidden") -->
             <button type="button" onclick="document.getElementById('formulaire-tache').hidden = false">
                 + Ajouter une tâche
             </button>
         </section>
 
-        <!-- FORMULAIRE AJOUTER UNE TACHE -->
+        <!-- ========== FORMULAIRE AJOUTER ========== -->
+        <!-- Caché au départ (hidden), envoyé à ajouter_tache.php -->
         <section id="formulaire-tache" hidden>
             <h2>Ajouter une nouvelle tâche</h2>
 
@@ -128,27 +131,29 @@ if (isset($_GET["modifier"])) {
                 </div>
 
                 <button type="submit">Enregistrer la tâche</button>
+                <!-- Annuler : on recache le formulaire -->
                 <button type="button" onclick="document.getElementById('formulaire-tache').hidden = true">
                     Annuler
                 </button>
             </form>
         </section>
 
-        <!-- FORMULAIRE MODIFIER : affiché seulement si on a cliqué sur Modifier ($tacheAModifier existe) -->
+        <!-- ========== FORMULAIRE MODIFIER ========== -->
+        <!-- Affiché seulement après un clic sur Modifier (l'URL contient ?modifier=) -->
         <?php if (isset($tacheAModifier)) { ?>
             <section id="formulaire-modifier">
                 <h2>Modifier la tâche</h2>
-                <!-- POST : le texte tapé est envoyé dans le formulaire, pas dans l'URL -->
                 <form action="modifier_tache.php" method="POST">
-                    <!-- Champ caché : envoie l'id de la tâche à modifier_tache.php sans l'afficher -->
+                    <!-- Champ caché : envoie le numéro de la tâche sans l'afficher -->
                     <input type="hidden" name="id" value="<?= $tacheAModifier["id"] ?>">
 
+                    <!-- value="..." : le titre actuel est déjà écrit dans la case -->
                     <div>
                         <label for="titre-modifier">Nom de la tâche</label>
                         <input type="text" id="titre-modifier" name="titre" value="<?= htmlspecialchars($tacheAModifier["titre"]) ?>" maxlength="255" required>
                     </div>
 
-                    <!-- value="..." pré-remplit le titre ; selected pré-choisit la catégorie actuelle de la tâche -->
+                    <!-- selected : la catégorie actuelle est déjà choisie dans la liste -->
                     <div>
                         <label for="categorie-modifier">Catégorie</label>
                         <select id="categorie-modifier" name="categorie" required>
@@ -159,17 +164,17 @@ if (isset($_GET["modifier"])) {
                     </div>
 
                     <button type="submit">Enregistrer les modifications</button>
-                    <!-- Annuler : on recharge accueil.php sans ?modifier=, donc le formulaire disparaît -->
+                    <!-- Annuler : on revient sur accueil.php sans ?modifier=, le formulaire disparaît -->
                     <button type="button" onclick="location.href='accueil.php'">Annuler</button>
                 </form>
             </section>
         <?php } ?>
 
-        <!-- TABLEAU DE BORD -->
+        <!-- ========== TABLEAU DE BORD ========== -->
         <section class="dashboard" id="tableau-de-bord">
             <h2>Tableau de bord</h2>
 
-            <!-- Les chiffres sont calculés en haut du fichier, ici on les affiche simplement -->
+            <!-- Les chiffres sont calculés en haut du fichier -->
             <div class="stats">
                 <div class="card">
                     <h3>Total</h3>
@@ -193,7 +198,8 @@ if (isset($_GET["modifier"])) {
             </div>
         </section>
 
-        <!-- RECHERCHE ET FILTRES -->
+        <!-- ========== RECHERCHE ET FILTRES ========== -->
+        <!-- Pas encore programmés : prévus pour la suite -->
         <section class="filters" id="mes-taches">
             <h2>Mes tâches</h2>
 
@@ -213,23 +219,24 @@ if (isset($_GET["modifier"])) {
             </div>
         </section>
 
-        <!-- LISTE DES TACHES -->
+        <!-- ========== TÂCHES EN COURS ========== -->
         <section class="tasks">
 
-            <!-- Message affiché quand il n'y a aucune tâche en cours -->
+            <!-- Message si la liste est vide -->
             <?php if ($nbRestantes == 0) { ?>
                 <p class="vide">Aucune tâche en cours. Cliquez sur « + Ajouter une tâche » pour ajouter une tâche</p>
             <?php } ?>
 
-            <!-- foreach : on répète ce bloc HTML pour chaque tâche en cours -->
+            <!-- Une carte par tâche : le foreach répète ce bloc pour chaque tâche -->
             <?php foreach ($taches as $tache) { ?>
                 <article class="task">
+                    <!-- htmlspecialchars : le texte tapé par l'utilisateur s'affiche comme du texte, jamais comme du code -->
                     <div>
                         <h3><?= htmlspecialchars($tache["titre"]) ?></h3>
                         <p data-categorie="<?= htmlspecialchars($tache["categorie"]) ?>"><?= htmlspecialchars($tache["categorie"]) ?></p>
                     </div>
 
-                    <!-- confirm() demande une confirmation, puis location.href envoie vers la page avec l'id de la tâche dans l'URL -->
+                    <!-- Chaque bouton demande confirmation, puis envoie le numéro de la tâche dans l'URL -->
                     <div class="actions">
                         <button onclick="if (confirm('Terminer cette tâche ?')) { location.href='terminer_tache.php?id=<?= $tache["id"] ?>' }">Terminer</button>
                         <button onclick="if (confirm('Voulez-vous modifier cette tâche ?')) { location.href='accueil.php?modifier=<?= $tache["id"] ?>' }">Modifier</button>
@@ -239,16 +246,17 @@ if (isset($_GET["modifier"])) {
             <?php } ?>
         </section>
 
-        <!-- HISTORIQUE DES TACHES TERMINEES -->
+        <!-- ========== HISTORIQUE ========== -->
         <section class="history" id="historique">
             <h2>Historique</h2>
             <p class="history-description">Retrouvez ici vos tâches terminées.</p>
 
-            <!-- Message affiché quand aucune tâche n'est terminée -->
+            <!-- Message si aucune tâche n'est terminée -->
             <?php if ($nbTerminees == 0) { ?>
                 <p class="vide">Aucune tâche terminée pour l'instant.</p>
             <?php } ?>
 
+            <!-- Une carte par tâche terminée -->
             <?php foreach ($tachesTerminees as $tache) { ?>
                 <article class="history-task">
                     <div class="history-check" aria-hidden="true">✓</div>
@@ -258,7 +266,7 @@ if (isset($_GET["modifier"])) {
                         <p class="history-category"><?= htmlspecialchars($tache["categorie"]) ?></p>
                         <p class="history-date">
                             Terminée le
-                            <!-- strtotime lit la date de la BDD, date() l'affiche au format français (ex : 14/12/2026 à 15:06) -->
+                            <!-- Date affichée au format français : 14/12/2026 à 15:06 -->
                             <time><?= date("d/m/Y à H:i", strtotime($tache["date_fin"])) ?></time>
                         </p>
                     </div>
