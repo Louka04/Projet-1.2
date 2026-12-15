@@ -57,6 +57,23 @@ if (isset($_GET["modifier"])) {
     }
 }
 
+// Filtres : on lit les choix envoyés dans l'URL (accueil.php?recherche=...&categorie=...)
+// Par défaut c'est vide = pas de filtre. isset évite un avertissement quand l'URL ne contient rien
+$recherche = "";
+if (isset($_GET["recherche"])) {
+    $recherche = trim($_GET["recherche"]);
+}
+
+$categorieChoisie = "";
+if (isset($_GET["categorie"])) {
+    $categorieChoisie = $_GET["categorie"];
+}
+
+$statutChoisi = "";
+if (isset($_GET["statut"])) {
+    $statutChoisi = $_GET["statut"];
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -199,27 +216,33 @@ if (isset($_GET["modifier"])) {
         </section>
 
         <!-- ========== RECHERCHE ET FILTRES ========== -->
-        <!-- Pas encore programmés : prévus pour la suite -->
+        <!-- Formulaire en GET : les choix vont dans l'URL (accueil.php?recherche=...&categorie=...) -->
         <section class="filters" id="mes-taches">
             <h2>Mes tâches</h2>
 
-            <div class="filter-bar">
-                <input type="search" placeholder="🔍 Rechercher une tâche...">
+            <form class="filter-bar" action="accueil.php" method="GET">
+                <input type="search" name="recherche" placeholder="🔍 Rechercher une tâche...">
 
-                <button>Toutes</button>
-                <button>En cours</button>
-                <button>Terminées</button>
-
-                <select>
-                    <option>Toutes les catégories</option>
-                    <option>Travail</option>
-                    <option>Études</option>
-                    <option>Personnel</option>
+                <select name="categorie">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Travail">Travail</option>
+                    <option value="Études">Études</option>
+                    <option value="Personnel">Personnel</option>
                 </select>
-            </div>
+
+                <select name="statut">
+                    <option value="">Tous les statuts</option>
+                    <option value="en_cours">En cours</option>
+                    <option value="terminee">Terminées</option>
+                </select>
+                
+                <button type="submit">Filtrer</button>
+            </form>
         </section>
 
         <!-- ========== TÂCHES EN COURS ========== -->
+        <!-- Filtre statut : on affiche cette section si aucun statut n'est choisi OU si on a choisi "En cours" -->
+        <?php if ($statutChoisi == "" || $statutChoisi == "en_cours") { ?>
         <section class="tasks">
 
             <!-- Message si la liste est vide -->
@@ -229,24 +252,33 @@ if (isset($_GET["modifier"])) {
 
             <!-- Une carte par tâche : le foreach répète ce bloc pour chaque tâche -->
             <?php foreach ($taches as $tache) { ?>
-                <article class="task">
-                    <!-- htmlspecialchars : le texte tapé par l'utilisateur s'affiche comme du texte, jamais comme du code -->
-                    <div>
-                        <h3><?= htmlspecialchars($tache["titre"]) ?></h3>
-                        <p data-categorie="<?= htmlspecialchars($tache["categorie"]) ?>"><?= htmlspecialchars($tache["categorie"]) ?></p>
-                    </div>
+                <!-- Filtre catégorie : on affiche la tâche si aucune catégorie n'est choisie OU si c'est la bonne -->
+                <?php if ($categorieChoisie == "" || $tache["categorie"] == $categorieChoisie) { ?>
+                    <!-- Filtre recherche : on affiche la tâche si son titre contient le mot tapé (si rien n'est tapé, tout s'affiche) -->
+                    <?php if (str_contains(strtolower($tache["titre"]), strtolower($recherche))) { ?>
+                        <article class="task">
+                            <!-- htmlspecialchars : le texte tapé par l'utilisateur s'affiche comme du texte, jamais comme du code -->
+                            <div>
+                                <h3><?= htmlspecialchars($tache["titre"]) ?></h3>
+                                <p data-categorie="<?= htmlspecialchars($tache["categorie"]) ?>"><?= htmlspecialchars($tache["categorie"]) ?></p>
+                            </div>
 
-                    <!-- Chaque bouton demande confirmation, puis envoie le numéro de la tâche dans l'URL -->
-                    <div class="actions">
-                        <button onclick="if (confirm('Terminer cette tâche ?')) { location.href='terminer_tache.php?id=<?= $tache["id"] ?>' }">Terminer</button>
-                        <button onclick="if (confirm('Voulez-vous modifier cette tâche ?')) { location.href='accueil.php?modifier=<?= $tache["id"] ?>' }">Modifier</button>
-                        <button onclick="if (confirm('Supprimer cette tâche ?')) { location.href='supprimer_tache.php?id=<?= $tache["id"] ?>' }">Supprimer</button>
-                    </div>
-                </article>
+                            <!-- Chaque bouton demande confirmation, puis envoie le numéro de la tâche dans l'URL -->
+                            <div class="actions">
+                                <button onclick="if (confirm('Terminer cette tâche ?')) { location.href='terminer_tache.php?id=<?= $tache["id"] ?>' }">Terminer</button>
+                                <button onclick="if (confirm('Voulez-vous modifier cette tâche ?')) { location.href='accueil.php?modifier=<?= $tache["id"] ?>' }">Modifier</button>
+                                <button onclick="if (confirm('Supprimer cette tâche ?')) { location.href='supprimer_tache.php?id=<?= $tache["id"] ?>' }">Supprimer</button>
+                            </div>
+                        </article>
+                    <?php } ?>
+                <?php } ?>
             <?php } ?>
         </section>
+        <?php } ?>
 
         <!-- ========== HISTORIQUE ========== -->
+        <!-- Filtre statut : on affiche l'historique si aucun statut n'est choisi OU si on a choisi "Terminées" -->
+        <?php if ($statutChoisi == "" || $statutChoisi == "terminee") { ?>
         <section class="history" id="historique">
             <h2>Historique</h2>
             <p class="history-description">Retrouvez ici vos tâches terminées.</p>
@@ -275,6 +307,7 @@ if (isset($_GET["modifier"])) {
                 </article>
             <?php } ?>
         </section>
+        <?php } ?>
 
     </main>
 
