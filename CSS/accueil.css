@@ -9,7 +9,7 @@ html {
 body {
   margin: 0;
   background-color: #f3f8ff;
-  color: #182c4c;
+  color: #121e31;
   font-family: Arial, sans-serif;
   line-height: 1.5;
 }
@@ -31,6 +31,13 @@ header {
   height: 100%;
   padding: 25px 15px;
   background-color: #121e31;
+  background: radial-gradient(
+    circle 469px at top left,
+    #242e45,
+    #1b2335,
+    #192032,
+    #0a111e
+  );
   color: white;
 }
 
@@ -89,7 +96,7 @@ nav a {
 }
 
 nav a:hover {
-  background-color: #2875ff;
+  background-color: #165cf9;
   padding-left: 25px;
   transition: 0.4s;
 }
@@ -118,9 +125,9 @@ nav > :nth-child(3) {
   left: 15px;
   right: 15px;
   padding: 15px;
-  border: 1px solid #ff6b6b;
+  border: 1px solid #ff5c70;
   border-radius: 7px;
-  color: #ff6b6b;
+  color: #ff5c70;
   font-size: 14px;
   text-align: center;
   text-decoration: none;
@@ -128,7 +135,7 @@ nav > :nth-child(3) {
 }
 
 .deconnexion:hover {
-  background-color: #ff6b6b;
+  background-color: #ff5c70;
   color: white;
   transition: 0.4s;
 }
@@ -182,28 +189,28 @@ main {
 
 button {
   padding: 10px 14px;
-  border: 1px solid #dce7f6;
+  border: 1px solid #c5d6ff;
   border-radius: 6px;
-  background-color: #eaf3ff;
-  color: #245eae;
+  background-color: #e8efff;
+  color: #165cf9;
   cursor: pointer;
   animation: none;
 }
 
 button:hover {
-  background-color: #d8e9ff;
+  background-color: #d6e3ff;
 }
 
 .presentation button {
-  border-color: #2875ff;
-  background-color: #2875ff;
+  border-color: #165cf9;
+  background-color: #165cf9;
   color: white;
 }
 
 .presentation button:hover {
-  background-color: #1765ed;
+  background-color: #0f4ad6;
   transform: translateY(-3px);
-  box-shadow: 0px 3px 9px 1px rgb(42, 42, 42);
+  box-shadow: 0px 3px 9px 1px rgba(22, 92, 249, 0.35);
   transition: 0.4s;
 }
 
@@ -248,38 +255,42 @@ button:hover {
 
 /* Carte 1 : Total */
 .card:nth-child(1) {
-  background-color: #f8fbff;
-  border-color: #6aa8f8;
+  background-color: #e8efff;
+  border-color: #c5d6ff;
+}
+
+.card:nth-child(1) h3 {
+  color: #165cf9;
 }
 
 /* Carte 2 : Terminées */
 .card:nth-child(2) {
-  background-color: #e8f8f0;
-  border-color: #bcebd5;
+  background-color: #e3f8ef;
+  border-color: #b5ebd3;
 }
 
 .card:nth-child(2) h3 {
-  color: #08794f;
+  color: #0e9a63;
 }
 
 /* Carte 3 : Restantes */
 .card:nth-child(3) {
-  background-color: #eaf3ff;
-  border-color: #c4dcff;
+  background-color: #fff4d6;
+  border-color: #ffe1a1;
 }
 
 .card:nth-child(3) h3 {
-  color: #2264d1;
+  color: #b07400;
 }
 
 /* Carte 4 : Progression */
 .card:nth-child(4) {
-  background-color: #f3eeff;
-  border-color: #ded0ff;
+  background-color: #f0ebff;
+  border-color: #d9ceff;
 }
 
 .card:nth-child(4) h3 {
-  color: #7540d6;
+  color: #6a3fe0;
 }
 
 /* RECHERCHE ET FILTRES */
@@ -287,8 +298,7 @@ button:hover {
 .filters {
   padding: 22px;
   border: 1px solid #e2ecf9;
-  border-bottom: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: 8px;
   background-color: white;
 }
 
@@ -309,26 +319,29 @@ button:hover {
 }
 
 .filter-bar > :nth-child(2):hover {
-  background-color: rgb(243, 238, 255);
-  color: rgb(117, 64, 217);
+  background-color: #f0ebff;
+  color: #6a3fe0;
   transform: translateY(-3px);
   transition: 0.3s;
-  border-color: rgb(117, 64, 217);
+  border-color: #6a3fe0;
   box-shadow: 0px 3px 9px 1px;
 }
 
 .filter-bar > :nth-child(3):hover {
+  background-color: #e8efff;
+  color: #165cf9;
   transform: translateY(-3px);
   transition: 0.3s;
+  border-color: #165cf9;
   box-shadow: 0px 3px 9px 1px;
 }
 
 .filter-bar > :nth-child(4):hover {
-  background-color: rgb(232, 248, 240);
-  color: rgb(8, 121, 79);
+  background-color: #e3f8ef;
+  color: #0e9a63;
   transform: translateY(-3px);
   transition: 0.3s;
-  border-color: rgb(8, 121, 79);
+  border-color: #0e9a63;
   box-shadow: 0px 3px 9px 1px;
 }
 
@@ -338,7 +351,7 @@ button:hover {
   border: 1px solid #dce7f6;
   border-radius: 6px;
   background-color: white;
-  color: #182c4c;
+  color: #121e31;
   width: 25%;
 }
 
@@ -347,7 +360,7 @@ button:hover {
 .vide {
   margin: 15px 0 10px;
   padding: 25px;
-  border: 1px dashed #c4dcff;
+  border: 1px dashed #c5d6ff;
   border-radius: 8px;
   color: #536b90;
   text-align: center;
@@ -358,8 +371,24 @@ button:hover {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 20px 0;
-  border-top: 1px solid #edf2fa;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid rgb(226, 236, 249);
+  border-radius: 8px;
+  margin-top: 10px;
+
+  animation: apparition_taches ease 0.8s both;
+}
+
+@keyframes apparition_taches {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .task h3 {
@@ -372,27 +401,27 @@ button:hover {
   margin: 0;
   padding: 4px 9px;
   border-radius: 6px;
-  background-color: #eaf3ff;
-  color: #2264d1;
+  background-color: #e8efff;
+  color: #165cf9;
   font-size: 12px;
 }
 
 /* Catégorie Travail */
 .task:nth-child(2) p {
-  background-color: #f2ecff;
-  color: #7540d6;
+  background-color: #f0ebff;
+  color: #6a3fe0;
 }
 
 /* Catégorie Études*/
 .task p[data-categorie="Études"] {
-  background-color: #fff6db;
-  color: #a86b00;
+  background-color: #fff4d6;
+  color: #b07400;
 }
 
 /* Catégorie Personnel*/
 .task p[data-categorie="Personnel"] {
-  background-color: #ffecec;
-  color: #d63a3a;
+  background-color: #ffeaec;
+  color: #e0344b;
 }
 
 .actions {
@@ -409,34 +438,49 @@ button:hover {
 
 /* Bouton Terminer */
 .actions button:nth-child(1) {
-  border-color: #c4dcff;
-  color: #2264d1;
+  background-color: #e3f8ef;
+  border-color: #b5ebd3;
+  color: #0e9a63;
+}
+
+/* Bouton Modifier */
+.actions button:nth-child(2) {
+  background-color: #fff4d6;
+  border-color: #ffe1a1;
+  color: #b07400;
+}
+
+/* Bouton Supprimer */
+.actions button:nth-child(3) {
+  background-color: #ffeaec;
+  border-color: #ffc9cf;
+  color: #e0344b;
 }
 
 .actions button:nth-child(1):hover {
-  background-color: rgb(232, 248, 240);
-  color: rgb(8, 121, 79);
+  background-color: #e3f8ef;
+  color: #0e9a63;
   transform: translateY(-2px);
   transition: 0.2s;
-  border-color: rgb(8, 121, 79);
+  border-color: #0e9a63;
   box-shadow: 0px 1px 9px 0px;
 }
 
 .actions button:nth-child(2):hover {
-  background-color: rgb(252, 255, 151);
-  color: rgb(148, 143, 5);
+  background-color: #fff4d6;
+  color: #b07400;
   transition: 0.2s;
-  border-color: rgb(148, 143, 5);
+  border-color: #b07400;
   box-shadow: 0px 1px 9px 0px;
 }
 
 .actions button:nth-child(3):hover {
-  background-color: rgb(249, 153, 153);
-  color: rgb(129, 9, 9);
+  background-color: #ffeaec;
+  color: #e0344b;
   transform: translateY(2px);
   transform: rotate(5deg);
   transition: 0.2s;
-  border-color: rgb(129, 9, 9);
+  border-color: #e0344b;
   box-shadow: 0px 1px 9px 0px;
 }
 
@@ -486,7 +530,7 @@ button:hover {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background-color: #0aad72;
+  background-color: #12b076;
   color: white;
   font-weight: bold;
   text-align: center;
@@ -509,8 +553,8 @@ button:hover {
   margin: 0 0 8px;
   padding: 4px 9px;
   border-radius: 6px;
-  background-color: #e6faf2;
-  color: #08794f;
+  background-color: #e3f8ef;
+  color: #0e9a63;
   font-size: 12px;
 }
 
@@ -523,8 +567,8 @@ button:hover {
 .history-status {
   padding: 5px 10px;
   border-radius: 6px;
-  background-color: #e6faf2;
-  color: #08794f;
+  background-color: #e3f8ef;
+  color: #0e9a63;
   font-size: 12px;
 }
 
@@ -532,7 +576,7 @@ button:hover {
 @keyframes apparition_formulaire {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-20px);
   }
   to {
     opacity: 1;
@@ -580,23 +624,31 @@ button:hover {
   border: 1px solid #dce7f6;
   border-radius: 6px;
   background-color: white;
-  color: #182c4c;
+  color: #121e31;
 }
 
 #formulaire-tache input:focus,
 #formulaire-tache select:focus {
   outline: none;
-  border-color: #2875ff;
+  border-color: #165cf9;
 }
 
 #formulaire-tache button[type="submit"] {
-  border-color: #2875ff;
-  background-color: #2875ff;
+  border-color: #165cf9;
+  background-color: #165cf9;
   color: white;
+  transition: 0.4s;
 }
 
 #formulaire-tache button[type="submit"]:hover {
-  background-color: #1765ed;
+  background-color: #0f4ad6;
+  transform: translateY(-3px);
+  box-shadow: 0px 3px 9px 1px rgba(22, 92, 249, 0.35);
+  transition: 0.4s;
+}
+
+#formulaire-tache button[type="button"]:hover {
+  transition: 0.3s;
 }
 
 @media (prefers-reduced-motion: reduce) {
