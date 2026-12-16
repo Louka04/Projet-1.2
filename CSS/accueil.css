@@ -651,6 +651,75 @@ button:hover {
   transition: 0.3s;
 }
 
+/* FOMRULAIRE MODIFIER UNE TACHE */
+
+#formulaire-modifier {
+  margin-bottom: 28px;
+  padding: 22px;
+  border: 1px solid #e2ecf9;
+  border-radius: 8px;
+  background-color: white;
+  animation: apparition_formulaire 0.3s ease both;
+}
+
+#formulaire-modifier h2 {
+  margin: 0 0 18px;
+  font-size: 21px;
+}
+
+#formulaire-modifier form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#formulaire-modifier form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 200px;
+}
+
+#formulaire-modifier label {
+  color: #536b90;
+  font-size: 14px;
+}
+
+#formulaire-modifier input,
+#formulaire-modifier select {
+  padding: 10px 12px;
+  border: 1px solid #dce7f6;
+  border-radius: 6px;
+  background-color: white;
+  color: #121e31;
+}
+
+#formulaire-modifier input:focus,
+#formulaire-modifier select:focus {
+  outline: none;
+  border-color: #165cf9;
+}
+
+#formulaire-modifier button[type="submit"] {
+  border-color: #165cf9;
+  background-color: #165cf9;
+  color: white;
+  transition: 0.4s;
+}
+
+#formulaire-modifier button[type="submit"]:hover {
+  background-color: #0f4ad6;
+  transform: translateY(-3px);
+  box-shadow: 0px 3px 9px 1px rgba(22, 92, 249, 0.35);
+  transition: 0.4s;
+}
+
+#formulaire-modifier button[type="button"]:hover {
+  transition: 0.3s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #formulaire-tache {
     animation: none;
